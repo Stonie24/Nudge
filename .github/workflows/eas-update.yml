@@ -56,6 +56,8 @@ jobs:
           EXPO_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.EXPO_PUBLIC_GOOGLE_CLIENT_ID }}
           # A plain variable (not a secret): set to "true" once Sign in with Apple is set up
           EXPO_PUBLIC_APPLE_SIGN_IN: ${{ vars.EXPO_PUBLIC_APPLE_SIGN_IN }}
+          # Optional: opt-in anonymous usage stats. A PostHog project key is public by design.
+          EXPO_PUBLIC_POSTHOG_KEY: ${{ vars.EXPO_PUBLIC_POSTHOG_KEY }}
           BRANCH: ${{ github.ref_name }}
         run: |
           eas update \

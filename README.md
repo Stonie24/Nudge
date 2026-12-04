@@ -47,6 +47,9 @@ EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 # Optional: show "Continue with Apple" (only once Apple is set up in Apple Developer + Supabase)
 # EXPO_PUBLIC_APPLE_SIGN_IN=true
+# Optional: opt-in anonymous usage stats (PostHog EU project API key). Without it the
+# Settings toggle is hidden and nothing is sent.
+# EXPO_PUBLIC_POSTHOG_KEY=phc_...
 ```
 
 Run on platform:

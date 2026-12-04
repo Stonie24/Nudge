@@ -21,7 +21,7 @@ the choices you have. If you have questions, email [contact email].
 ## The short version
 
 - Nudge stores what you put into it (your account, tasks, habits and settings) so it can show it to you on all your devices.
-- There are **no ads, no analytics and no tracking**, and your data is never sold.
+- There are **no ads and no tracking**, and your data is never sold. Anonymous usage stats are **off unless you turn them on** in Settings.
 - Your phone's calendar is read **on your device only** and is never uploaded.
 - You can **delete your account and all its data** in Settings at any time.
 
@@ -52,8 +52,11 @@ the choices you have. If you have questions, email [contact email].
 
 These never leave your device. The copy of your tasks is removed when you sign out or delete your account; everything is removed when you uninstall the app.
 
+### Anonymous usage stats (optional, off by default)
+If you turn on **Settings → Privacy → Share anonymous usage stats**, Nudge sends a few counts that help me see which parts of the app get used: that the app was opened (once a day), that a task or habit was completed, and that a whole day was finished (with the number of tasks). Each event carries only your device type, the app version and a random ID that isn't linked to your account. Task names, notes, tags, your email and your account ID are never sent, and location lookup is turned off. Turning it off stops sending and deletes the random ID from your device.
+
 ### What Nudge does **not** collect
-No location, no contacts, no advertising IDs, no analytics or usage tracking, and no data from other apps.
+No location, no contacts, no advertising IDs, no tracking across apps or websites, and no data from other apps.
 
 ## How it's used
 
@@ -61,7 +64,7 @@ Your information is used only to run Nudge for you: to sign you in, store and sy
 
 If you're in the EU/EEA or the UK, the legal bases are:
 - **Contract:** providing the app you signed up for (your account and content).
-- **Consent:** optional features you turn on (calendar access, Google Calendar, reminders, profile picture, feedback). You can withdraw consent at any time by turning the feature off.
+- **Consent:** optional features you turn on (calendar access, Google Calendar, reminders, profile picture, feedback, anonymous usage stats). You can withdraw consent at any time by turning the feature off.
 - **Legitimate interests:** keeping the service secure and working.
 
 ## Who else handles your data
@@ -73,6 +76,7 @@ Nudge uses a few services to run. They process data only on my behalf, or when y
 | **Supabase** | Sign-in, database and file storage (hosting) | Your account and everything you store in Nudge. Hosted in [Supabase region, e.g. EU (Frankfurt)]. |
 | **Google** (only if you use it) | Sign in with Google; reading your Google Calendar | What you approve on Google's consent screen |
 | **GitHub** (only if you send feedback) | Hosting feedback as public issues | Your feedback text and account ID |
+| **PostHog** (only if you turn on usage stats) | Anonymous usage counts | The events described above, hosted in the EU |
 | **Expo** | Delivering app updates | Technical information such as your device type and app version when the app checks for updates |
 | **Apple / Google** | Delivering reminder notifications and the app itself | Handled by your phone's operating system |
 
@@ -88,7 +92,7 @@ You can:
 - **See and change** your data in the app at any time.
 - **Delete your account** and everything in it. See below.
 - **Get a copy** of your data: email [contact email] and I'll send it to you. An in-app export is planned.
-- **Turn off** calendar access, Google Calendar, reminders and photo access at any time, in Settings or your phone's settings.
+- **Turn off** calendar access, Google Calendar, reminders, usage stats and photo access at any time, in Settings or your phone's settings.
 
 If you're in the EU/EEA or the UK, you also have the right to access, correct, delete, restrict or object to the processing of your data, and to data portability. You can also complain to your data protection authority ([your country's authority, e.g. IMY in Sweden]).
 

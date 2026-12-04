@@ -39,7 +39,9 @@ These will block approval or the launch:
 **Do you or your third-party partners collect data from this app?** Yes.
 
 **Is any data used to track users?** No. Nudge has no ads, no analytics SDKs
-and no data brokers.
+and no data brokers. Optional anonymous usage stats (off by default) aren't
+tracking in Apple's sense: they aren't linked to the user or combined with
+other companies' data.
 
 For **each data type below**, answer: **Linked to the user's identity: Yes**,
 **Used for tracking: No**, **Purpose: App Functionality** only.
@@ -53,8 +55,13 @@ For **each data type below**, answer: **Linked to the user's identity: Yes**,
 | User Content | **Other User Content** | Tasks, notes, checklists, tags, habit check-ins, calendar entries created in Nudge |
 | Identifiers | **User ID** | Account ID that links data to the account |
 
+**Only if `EXPO_PUBLIC_POSTHOG_KEY` is set in the build** (the opt-in usage stats):
+add **Usage Data → Product Interaction**, **Linked to the user's identity: No**,
+**Used for tracking: No**, **Purpose: Analytics**. Without the key the toggle
+doesn't exist, so leave Usage Data out.
+
 **Not collected:** Location, Contacts, Health & Fitness, Financial Info,
-Browsing/Search History, Usage Data, Diagnostics, Purchases, Sensitive Info,
+Browsing/Search History, Diagnostics, Purchases, Sensitive Info,
 Device ID. Calendar events from the phone are only read on the device and
 Google Calendar events go straight from Google to the device, so neither
 counts as "collected".
@@ -86,6 +93,7 @@ fields).
 | Personal info | **User IDs** | Required |
 | Photos and videos | **Photos** | Optional (profile picture) |
 | App activity | **Other user-generated content** | Required (tasks, habits, checklists, tags, calendar entries, feedback) |
+| App activity | **App interactions** | Optional, purpose **Analytics**. Only if the build has `EXPO_PUBLIC_POSTHOG_KEY` (opt-in usage stats) |
 
 **Why "Shared: No":** Google doesn't count transfers to service providers
 that process data for you (Supabase, Expo) as sharing, nor transfers the user
