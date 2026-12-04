@@ -109,6 +109,10 @@ export default function SignupScreen() {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              accessibilityLabel="Email"
+              returnKeyType="next"
               value={email}
               onChangeText={handleChangeEmail}
             />
@@ -121,6 +125,10 @@ export default function SignupScreen() {
               placeholder="At least 6 characters"
               placeholderTextColor={colors.placeholder}
               secureTextEntry
+              autoComplete="new-password"
+              textContentType="newPassword"
+              accessibilityLabel="Password"
+              returnKeyType="next"
               value={password}
               onChangeText={handleChangePassword}
             />
@@ -130,9 +138,14 @@ export default function SignupScreen() {
             <Text style={styles.label}>Confirm password</Text>
             <TextInput
               style={styles.input}
-              placeholder="••••••••"
+              placeholder="Type it again"
               placeholderTextColor={colors.placeholder}
               secureTextEntry
+              autoComplete="new-password"
+              textContentType="newPassword"
+              accessibilityLabel="Confirm password"
+              returnKeyType="go"
+              onSubmitEditing={handleSignup}
               value={confirm}
               onChangeText={handleChangeConfirm}
             />
@@ -188,6 +201,10 @@ function createStyles(c: Colors) {
     inner: {
       flex: 1,
       justifyContent: 'center',
+      // Keep the form a readable width on desktop/web instead of stretching edge to edge.
+      width: '100%',
+      maxWidth: 420,
+      alignSelf: 'center',
       paddingHorizontal: space.xxl,
       paddingBottom: 40,
     },
