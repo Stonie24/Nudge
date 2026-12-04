@@ -41,7 +41,7 @@ Token-level reskin (color, type, spacing, icons, elevation) plus a few new piece
 - [x] Progress ring on the Today screen showing today's completion + streak
 - [x] Move calendar integrations (Google/Apple) from the Calendar screen into Settings
 - [x] "Gentle nudges" reminder toggle + nudge time in Settings
-- [ ] "Export my data" option in Settings
+- [ ] "Export my data" option in Settings (tracked under v0.35)
 
 ## v0.23 — Power features ← we are here
 - [x] Optional due dates on tasks (overdue indicator, sort by due date)
@@ -67,7 +67,36 @@ Every suggestion says why it's shown; nothing is sent anywhere and nothing moves
 - [ ] Waitlist / landing page updates
 - [ ] Public beta
 
-## v0.4 — Health integrations
+### Launch readiness (from the Dec 2026 ideas review)
+- [ ] Lean Canvas for Nudge (problem, who it's for, why they'd switch, how it earns) in `docs/lean-canvas.md`
+- [x] Login and signup polish: readable width on desktop, autofill/password-manager hints, Enter submits
+- [ ] Native rating prompt (`expo-store-review`) after a good moment, e.g. finishing the day or a 7-day streak. Never filter who gets asked by how happy they seem (against App Store rules); keep "Send feedback" as its own link in Settings
+- [ ] Privacy-friendly analytics with opt-in consent in Settings (PostHog EU hosting, session replay off by default, inputs masked); update `store/privacy-answers.md` and the privacy policy to match
+- [ ] Design pass on every screen with the Web Interface Guidelines + accessibility checks (contrast, labels, focus order, 44 px tap targets) on mobile and desktop
+- [ ] Localized store listings: Swedish first, then 3–4 large markets; translate the app's own text for the same languages (i18n)
+- [ ] Landing page: SEO basics (title, description, Open Graph, schema.org `SoftwareApplication`) and an `llms.txt`
+- [ ] Launch-week submissions to ~30 free directories/communities (shortlist from awesome-submitlist)
+- [ ] Short-form video plan: 3 Instagram trial reels a week from screen recordings
+
+## v0.35 — Retention, done kindly
+Ideas taken from how big habit apps keep people coming back, minus the guilt and dark patterns.
+- [ ] Streak freeze: earn one by completing a full day, used automatically on a missed day, shown honestly
+- [ ] Nudge variety: rotate reminder styles (habit at risk, streak, today's pace, backlog clean-up) instead of one repeated message; quiet hours; per-type on/off in Settings
+- [ ] Smarter nudge timing: send the daily reminder near the time you usually open the app (computed on device)
+- [ ] Copy review: no shaming language anywhere, every nudge easy to snooze or turn off
+- [ ] "Export my data" in Settings (moved here from the design refresh list)
+
+## v0.4 — Monetisation (only after launch data)
+- [ ] Pick the model from real usage: e.g. Nudge Plus (themes, extra smart insights, health integrations) as a subscription or one-time unlock, with a clear free tier
+- [ ] Paywall/onboarding research with real-app references (Mobbin) before building
+- [ ] Clear prices in kronor/local currency, easy cancel, no fake countdowns or pre-ticked upsells (EU consumer rules)
+- [ ] If a native macOS build ever exists: apply to Setapp
+
+## v0.5 — Swedish context nudges
+- [ ] "Leave now" nudges from live public-transport departures via Trafiklab open data (CC-BY 4.0): pick your stop and a task like "Gym 18:00", Nudge tells you when to leave
+- [ ] Attribution to Trafiklab in Settings → About
+
+## v0.6 — Health integrations
 Connect Nudge to health data so recurring habits can auto-complete
 based on real activity.
 

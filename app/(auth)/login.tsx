@@ -103,6 +103,10 @@ export default function LoginScreen() {
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              accessibilityLabel="Email"
+              returnKeyType="next"
               value={email}
               onChangeText={handleChangeEmail}
             />
@@ -112,9 +116,14 @@ export default function LoginScreen() {
             <Text style={styles.label}>Password</Text>
             <TextInput
               style={styles.input}
-              placeholder="••••••••"
+              placeholder="Your password"
               placeholderTextColor={colors.placeholder}
               secureTextEntry
+              autoComplete="current-password"
+              textContentType="password"
+              accessibilityLabel="Password"
+              returnKeyType="go"
+              onSubmitEditing={handleLogin}
               value={password}
               onChangeText={handleChangePassword}
             />
@@ -180,6 +189,10 @@ function createStyles(c: Colors) {
     inner: {
       flex: 1,
       justifyContent: 'center',
+      // Keep the form a readable width on desktop/web instead of stretching edge to edge.
+      width: '100%',
+      maxWidth: 420,
+      alignSelf: 'center',
       paddingHorizontal: space.xxl,
       paddingBottom: 40,
     },
