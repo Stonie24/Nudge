@@ -180,3 +180,5 @@ with a checklist and due date → All tasks with tags → dark mode.
 Sizes needed:
 - **App Store:** 6.9" iPhone (1320 × 2868) is required; the store scales it for smaller phones. Add a 13" iPad set only if you keep iPad support on (`supportsTablet: true` in `app.json`).
 - **Google Play:** at least 2 phone screenshots (1080 × 1920 or larger, 9:16), plus a **feature graphic** (1024 × 500) and a **512 × 512 app icon**.
+
+> Translations: see [localized/](localized/) (sv, de, es, fr, pt-BR).
