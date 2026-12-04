@@ -43,6 +43,8 @@ import type { Colors } from '../../lib/theme'
 import { space, radius } from '../../lib/theme'
 import { displayFont } from '../../lib/fonts'
 import type { Task } from '../../types'
+import { maybeAskForReview, markFirstSeen } from '../../lib/reviewPrompt'
+import { track, trackDailyOpen } from '../../lib/analytics'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -281,6 +283,25 @@ export default function TodayScreen() {
     t.recurring ? completedTodayIds.has(t.id) : t.completed
   ) ?? []
 
+  // A finished day is the good moment: count it (if analytics is on) and,
+  // now and then, ask for a store rating. Only on the transition while the
+  // app is open, not when opening the app to an already-finished day.
+  const allDone = total > 0 && completed === total
+  const prevAllDone = useRef<boolean | null>(null)
+  useEffect(() => {
+    if (!tasks || !completions) return
+    if (prevAllDone.current === false && allDone) {
+      track({ name: 'day_completed', props: { tasks: total } })
+      maybeAskForReview(total)
+    }
+    prevAllDone.current = allDone
+  }, [allDone, total, tasks, completions])
+
+  useEffect(() => {
+    markFirstSeen()
+    trackDailyOpen()
+  }, [])
+
   // Habits at risk: slipping habits (missed 2 of the last 3 days) still open
   // today, and in the evening a nudge when 1–2 habits stand between you and
   // keeping your streak.
@@ -296,6 +317,7 @@ export default function TodayScreen() {
   })
 
   function handleComplete(task: Task) {
+    track({ name: 'task_completed', props: { habit: task.recurring } })
     if (task.recurring) {
       completeRecurring.mutate(task.id)
     } else {

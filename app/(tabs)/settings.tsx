@@ -27,6 +27,7 @@ import type { NudgeTime } from '../../hooks/usePushNotifications'
 import type { Colors } from '../../lib/theme'
 import { space, radius, shadow } from '../../lib/theme'
 import { displayFont } from '../../lib/fonts'
+import { analyticsAvailable, useAnalyticsOptIn } from '../../lib/analytics'
 
 function SettingRow({
   label,
@@ -68,6 +69,7 @@ export default function SettingsScreen() {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const { prefs, loading: notifLoading, enable, disable, changeTime } = useNudgeNotifications()
   const { uploading, pickAndUpload } = useAvatarUpload()
+  const [shareUsage, setShareUsage] = useAnalyticsOptIn()
   const {
     isConnected: googleConnected,
     isLoading: googleLoading,
@@ -243,6 +245,31 @@ export default function SettingsScreen() {
           </View>
         )}
 
+        {/* Privacy — only when anonymous usage stats are configured */}
+        {analyticsAvailable && (
+          <View style={styles.section}>
+            <Text style={styles.sectionLabel}>Privacy</Text>
+            <View style={styles.cardShadow}>
+              <View style={styles.sectionCard}>
+                <View style={styles.row}>
+                  <Text style={styles.rowLabel}>Share anonymous usage stats</Text>
+                  <Switch
+                    value={shareUsage}
+                    onValueChange={setShareUsage}
+                    accessibilityLabel="Share anonymous usage stats"
+                    trackColor={{ false: colors.border, true: colors.accent }}
+                    thumbColor={colors.surface}
+                  />
+                </View>
+                <Text style={styles.privacyNote}>
+                  Off unless you turn it on. Helps me see which parts of Nudge get used. Only counts like
+                  "a task was completed" are sent, never task names, notes or your email.
+                </Text>
+              </View>
+            </View>
+          </View>
+        )}
+
         {/* Calendar integrations */}
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>Calendar integrations</Text>
@@ -337,6 +364,14 @@ export default function SettingsScreen() {
 
 function createStyles(c: Colors) {
   return StyleSheet.create({
+    privacyNote: {
+      fontSize: 12,
+      lineHeight: 17,
+      color: c.textSecondary,
+      paddingHorizontal: space.lg,
+      paddingTop: space.sm,
+      paddingBottom: space.md,
+    },
     safe: {
       flex: 1,
       backgroundColor: c.bg,
